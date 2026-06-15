@@ -1,0 +1,2071 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mario Terceros — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&family=Syne:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* ── Dark theme ── */
+    :root,
+    [data-theme="dark"] {
+      --bg: #111418;
+      --bg2: #181c22;
+      --bg3: #1e232c;
+      --panel: #141820;
+      --border: #262d3a;
+      --border2: #323c4d;
+      --accent: #4a9eff;
+      --hw: #e8834a;
+      --sw: #4abf8a;
+      --pub: #9b7ee8;
+      --warn: #e8c84a;
+      --text: #d4dae6;
+      --text2: #8a99ad;
+      --text3: #4a5568;
+      --grid-color: rgba(74, 158, 255, 0.05);
+      --grid-color2: rgba(74, 158, 255, 0.02);
+      --shadow: rgba(0, 0, 0, 0.45);
+      --status-bg: rgba(18, 38, 62, 0.96);
+      --status-text: rgba(74, 158, 255, 0.6);
+    }
+
+    /* ── Patent Print (light) ── */
+    [data-theme="light"] {
+      --bg: #ffffff;
+      --bg2: #f8fafc;
+      --bg3: #f1f5f9;
+      --panel: #ffffff;
+      --border: #e2e8f0;
+      --border2: #cbd5e1;
+      --accent: #1d4ed8;
+      --hw: #c2410c;
+      --sw: #15803d;
+      --pub: #6d28d9;
+      --warn: #b45309;
+      --text: #0f172a;
+      --text2: #475569;
+      --text3: #94a3b8;
+      --grid-color: rgba(0, 0, 0, 0.04);
+      --grid-color2: rgba(0, 0, 0, 0.02);
+      --shadow: rgba(0, 0, 0, 0.1);
+      --status-bg: rgba(241, 245, 249, 0.98);
+      --status-text: rgba(29, 78, 216, 0.55);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(var(--grid-color2) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-color2) 1px, transparent 1px);
+      background-size: 80px 80px, 80px 80px, 20px 20px, 20px 20px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Menubar ── */
+    .menubar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 36px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      z-index: 200;
+    }
+
+    .menu-logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      padding: 0 16px;
+      border-right: 1px solid var(--border2);
+      height: 36px;
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+
+    .sidebar-toggle {
+      display: flex;
+      height: 36px;
+      padding: 0 12px;
+      align-items: center;
+      border-right: 1px solid var(--border);
+      cursor: pointer;
+      color: var(--text2);
+      background: none;
+      border-top: none;
+      border-bottom: none;
+      border-left: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      transition: color 0.15s, background 0.15s;
+    }
+
+    .sidebar-toggle:hover {
+      color: var(--text);
+      background: var(--bg3);
+    }
+
+    .menu-item {
+      height: 36px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text2);
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      border-right: 1px solid var(--border);
+      transition: background 0.15s, color 0.15s;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .menu-item:hover {
+      background: var(--bg3);
+      color: var(--text);
+    }
+
+    .menu-item.active {
+      color: var(--accent);
+      background: rgba(74, 158, 255, 0.06);
+    }
+
+    [data-theme="light"] .menu-item.active {
+      background: rgba(29, 78, 216, 0.05);
+    }
+
+    .menu-right {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+    }
+
+    .theme-toggle-btn {
+      height: 36px;
+      padding: 0 14px;
+      background: none;
+      border: none;
+      border-left: 1px solid var(--border);
+      color: var(--text3);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      transition: color 0.15s, background 0.15s;
+      white-space: nowrap;
+    }
+
+    .theme-toggle-btn:hover {
+      color: var(--text);
+      background: var(--bg3);
+    }
+
+    .menu-contact-btn {
+      height: 36px;
+      padding: 0 16px;
+      background: rgba(74, 158, 255, 0.1);
+      border-left: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background 0.15s;
+      white-space: nowrap;
+    }
+
+    .menu-contact-btn:hover {
+      background: rgba(74, 158, 255, 0.2);
+    }
+
+    [data-theme="light"] .menu-contact-btn {
+      background: rgba(29, 78, 216, 0.07);
+    }
+
+    [data-theme="light"] .menu-contact-btn:hover {
+      background: rgba(29, 78, 216, 0.14);
+    }
+
+    /* ── Layout ── */
+    .app {
+      display: flex;
+      padding-top: 36px;
+      min-height: 100vh;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Sidebar ── */
+    .sidebar {
+      width: 260px;
+      min-height: calc(100vh - 36px);
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      position: fixed;
+      top: 36px;
+      left: 0;
+      overflow-y: auto;
+      z-index: 150;
+      transform: translateX(-100%);
+      box-shadow: 4px 0 24px var(--shadow);
+      transition: transform 0.25s ease;
+    }
+
+    .sidebar.is-open {
+      transform: translateX(0);
+    }
+
+    .sidebar::-webkit-scrollbar {
+      width: 3px;
+    }
+
+    .sidebar::-webkit-scrollbar-thumb {
+      background: var(--border2);
+      border-radius: 2px;
+    }
+
+    .panel-header {
+      background: var(--bg);
+      color: var(--text3);
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 7px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+
+    .panel-header-count {
+      font-size: 9px;
+    }
+
+    .tree-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px 7px 20px;
+      font-size: 11px;
+      color: var(--text2);
+      cursor: pointer;
+      border-bottom: 1px solid rgba(38, 45, 58, 0.4);
+      letter-spacing: 0.03em;
+      transition: background 0.12s, color 0.12s;
+      text-decoration: none;
+    }
+
+    [data-theme="light"] .tree-item {
+      border-bottom-color: rgba(226, 232, 240, 0.7);
+    }
+
+    .tree-item:hover {
+      background: var(--bg3);
+      color: var(--text);
+    }
+
+    .tree-item.active {
+      background: rgba(74, 158, 255, 0.08);
+      color: var(--accent);
+    }
+
+    [data-theme="light"] .tree-item.active {
+      background: rgba(29, 78, 216, 0.05);
+    }
+
+    .tree-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .tree-dot.accent {
+      background: var(--accent);
+    }
+
+    .tree-dot.hw {
+      background: var(--hw);
+    }
+
+    .tree-dot.sw {
+      background: var(--sw);
+    }
+
+    .tree-dot.pub {
+      background: var(--pub);
+    }
+
+    .tree-dot.warn {
+      background: var(--warn);
+    }
+
+    .tree-dot.gray {
+      background: var(--text3);
+    }
+
+    /* ── Viewport ── */
+    .viewport {
+      margin-left: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .content {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      margin-right: 260px;
+    }
+
+    /* ── Section ── */
+    .section {
+      padding-top: 8px;
+      margin-bottom: 36px;
+    }
+
+    .section-label {
+      font-size: 9px;
+      color: var(--text3);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, var(--border2), transparent);
+    }
+
+    .section-id {
+      color: var(--accent);
+      margin-right: 4px;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      padding: 28px 32px;
+      position: relative;
+      margin-bottom: 32px;
+    }
+
+    .hero-corner {
+      position: absolute;
+      top: 14px;
+      right: 20px;
+      font-size: 9px;
+      color: var(--text3);
+      letter-spacing: 0.1em;
+      text-align: right;
+      line-height: 2;
+    }
+
+    .hero-tag {
+      font-size: 9px;
+      color: var(--accent);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .hero-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 0.01em;
+      line-height: 1;
+      margin-bottom: 14px;
+    }
+
+    .hero-statement {
+      font-size: 12px;
+      color: var(--text2);
+      line-height: 1.78;
+      max-width: 640px;
+      margin-bottom: 14px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-statement strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .hero-contact {
+      font-size: 10px;
+      color: var(--text3);
+      letter-spacing: 0.04em;
+      margin-bottom: 18px;
+    }
+
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .chip {
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border: 1px solid var(--border2);
+      color: var(--text2);
+      border-radius: 2px;
+    }
+
+    .chip.accent {
+      border-color: rgba(74, 158, 255, 0.4);
+      color: var(--accent);
+      background: rgba(74, 158, 255, 0.06);
+    }
+
+    .chip.hw {
+      border-color: rgba(232, 131, 74, 0.4);
+      color: var(--hw);
+      background: rgba(232, 131, 74, 0.06);
+    }
+
+    .chip.sw {
+      border-color: rgba(74, 191, 138, 0.4);
+      color: var(--sw);
+      background: rgba(74, 191, 138, 0.06);
+    }
+
+    .chip.pub {
+      border-color: rgba(155, 126, 232, 0.4);
+      color: var(--pub);
+      background: rgba(155, 126, 232, 0.06);
+    }
+
+    /* ── Experience entries ── */
+    .exp-entry {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      position: relative;
+      transition: border-color 0.15s;
+    }
+
+    .exp-entry::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 100%;
+    }
+
+    .exp-entry.current::before {
+      background: var(--accent);
+    }
+
+    .exp-entry.hw-entry::before {
+      background: var(--hw);
+    }
+
+    .exp-entry.sw-entry::before {
+      background: var(--sw);
+    }
+
+    .exp-entry.gray-entry::before {
+      background: var(--text3);
+    }
+
+    .exp-entry.is-selected {
+      border-color: var(--border2);
+      box-shadow: 0 0 0 1px rgba(74, 158, 255, 0.15);
+    }
+
+    .exp-header {
+      padding: 16px 20px 14px;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .exp-company {
+      font-family: 'Syne', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .exp-role {
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      margin-top: 3px;
+    }
+
+    .exp-meta {
+      text-align: right;
+    }
+
+    .exp-date {
+      font-size: 10px;
+      color: var(--text3);
+      letter-spacing: 0.06em;
+      margin-bottom: 2px;
+    }
+
+    .exp-location {
+      font-size: 10px;
+      color: var(--text3);
+    }
+
+    .exp-tagline {
+      font-size: 11px;
+      color: var(--text2);
+      line-height: 1.65;
+      margin-top: 8px;
+    }
+
+    .exp-body {
+      padding: 12px 20px;
+    }
+
+    .exp-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .exp-stats {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .stat-badge {
+      font-size: 10px;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 2px;
+      border: 1px solid;
+    }
+
+    .stat-badge.a {
+      border-color: rgba(74, 158, 255, 0.35);
+      color: var(--accent);
+      background: rgba(74, 158, 255, 0.06);
+    }
+
+    .stat-badge.h {
+      border-color: rgba(232, 131, 74, 0.35);
+      color: var(--hw);
+      background: rgba(232, 131, 74, 0.06);
+    }
+
+    .stat-badge.s {
+      border-color: rgba(74, 191, 138, 0.35);
+      color: var(--sw);
+      background: rgba(74, 191, 138, 0.06);
+    }
+
+    .stat-badge.w {
+      border-color: rgba(232, 200, 74, 0.35);
+      color: var(--warn);
+      background: rgba(232, 200, 74, 0.06);
+    }
+
+    .stat-badge.p {
+      border-color: rgba(155, 126, 232, 0.35);
+      color: var(--pub);
+      background: rgba(155, 126, 232, 0.06);
+    }
+
+    .view-config-btn {
+      background: none;
+      border: 1px solid var(--border2);
+      color: var(--text3);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      padding: 4px 12px;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: all 0.15s;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .view-config-btn:hover,
+    .exp-entry.is-selected .view-config-btn {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(74, 158, 255, 0.06);
+    }
+
+    /* ── Project grid ── */
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 12px;
+    }
+
+    .proj-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      padding: 16px 18px;
+      position: relative;
+      transition: border-color 0.15s;
+      text-decoration: none;
+      display: block;
+      color: inherit;
+    }
+
+    .proj-card:hover {
+      border-color: var(--border2);
+    }
+
+    .proj-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+    }
+
+    .proj-card.sw-proj::before {
+      background: var(--sw);
+    }
+
+    .proj-card.ai-proj::before {
+      background: var(--accent);
+    }
+
+    .proj-card.hw-proj::before {
+      background: var(--hw);
+    }
+
+    .proj-card.featured {
+      grid-column: 1 / -1;
+      border-color: var(--border2);
+    }
+
+    .proj-card.featured::before {
+      height: 3px;
+    }
+
+    .proj-card.escape-card {
+      border: 1px dashed var(--border2);
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 140px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .proj-card.escape-card:hover {
+      border-color: var(--accent);
+      background: rgba(74, 158, 255, 0.03);
+    }
+
+    .escape-label {
+      font-size: 9px;
+      color: var(--text3);
+      letter-spacing: 0.18em;
+      margin-bottom: 10px;
+    }
+
+    .escape-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .escape-link {
+      font-size: 10px;
+      color: var(--text3);
+      letter-spacing: 0.06em;
+    }
+
+    .proj-id {
+      font-size: 9px;
+      color: var(--text3);
+      letter-spacing: 0.14em;
+      margin-bottom: 6px;
+      margin-top: 4px;
+    }
+
+    .proj-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .proj-desc {
+      font-size: 11px;
+      color: var(--text2);
+      line-height: 1.68;
+    }
+
+    .proj-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .proj-tag {
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      padding: 2px 7px;
+      border: 1px solid var(--border2);
+      color: var(--text3);
+      border-radius: 2px;
+    }
+
+    .proj-link {
+      font-size: 10px;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      margin-top: 8px;
+      display: inline-block;
+      opacity: 0.7;
+    }
+
+    .proj-card:hover .proj-link {
+      opacity: 1;
+    }
+
+    /* ── Active Research ── */
+    .moonshot-panel {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+    }
+
+    .moonshot-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(to right, rgba(74, 158, 255, 0.04), transparent);
+    }
+
+    [data-theme="light"] .moonshot-header {
+      background: linear-gradient(to right, rgba(29, 78, 216, 0.04), transparent);
+    }
+
+    .moonshot-status-badge {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      color: var(--sw);
+      border: 1px solid rgba(74, 191, 138, 0.4);
+      padding: 2px 8px;
+      border-radius: 2px;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+
+    .moonshot-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .moonshot-subtitle {
+      font-size: 11px;
+      color: var(--text2);
+    }
+
+    .moonshot-body {
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 24px;
+    }
+
+    .moonshot-block-label {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      color: var(--text3);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .moonshot-block p {
+      font-size: 11px;
+      color: var(--text2);
+      line-height: 1.75;
+    }
+
+    .moonshot-footer {
+      padding: 14px 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* ── Education ── */
+    .edu-entry {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--pub);
+      padding: 16px 20px;
+      margin-bottom: 10px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+    }
+
+    .edu-degree {
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .edu-school {
+      font-size: 11px;
+      color: var(--text2);
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
+    .edu-detail {
+      font-size: 10px;
+      color: var(--text3);
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
+    .edu-honor {
+      font-size: 10px;
+      color: var(--pub);
+      margin-top: 5px;
+      letter-spacing: 0.03em;
+    }
+
+    .edu-badge {
+      font-size: 10px;
+      color: var(--pub);
+      letter-spacing: 0.06em;
+      text-align: right;
+      align-self: start;
+      white-space: nowrap;
+    }
+
+    /* ── Publications ── */
+    .pub-entry {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-left: 2px solid var(--pub);
+      padding: 12px 16px;
+      margin-bottom: 6px;
+      font-size: 11px;
+      color: var(--text2);
+      line-height: 1.65;
+    }
+
+    .pub-entry strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .pub-badge {
+      display: inline-block;
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      padding: 2px 7px;
+      border: 1px solid rgba(155, 126, 232, 0.3);
+      color: var(--pub);
+      border-radius: 2px;
+      margin-bottom: 5px;
+    }
+
+    /* ── Honor cards / Service cards ── */
+    .honor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 10px;
+    }
+
+    .honor-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+    }
+
+    .honor-title {
+      font-size: 11px;
+      color: var(--text);
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .honor-body {
+      font-size: 10px;
+      color: var(--text2);
+      line-height: 1.55;
+    }
+
+    .honor-date {
+      font-size: 9px;
+      color: var(--text3);
+      letter-spacing: 0.06em;
+      margin-top: 5px;
+    }
+
+    /* ── Publication summary card ── */
+    .pub-summary-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-left: 2px solid var(--pub);
+      padding: 14px 18px;
+    }
+
+    .pub-summary-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .pub-summary-count {
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 7px;
+    }
+
+    .pub-summary-venues {
+      font-size: 11px;
+      color: var(--text2);
+      margin-bottom: 5px;
+      line-height: 1.6;
+    }
+
+    .pub-summary-topics {
+      font-size: 10px;
+      color: var(--text3);
+      letter-spacing: 0.03em;
+    }
+
+    /* ── Patent ── */
+    .patent-entry {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-left: 2px solid var(--warn);
+      padding: 14px 18px;
+    }
+
+    .patent-title {
+      font-size: 12px;
+      color: var(--text);
+      font-weight: 500;
+      margin-bottom: 5px;
+    }
+
+    .patent-detail {
+      font-size: 11px;
+      color: var(--text2);
+      line-height: 1.6;
+    }
+
+    .sub-section-label {
+      font-size: 9px;
+      color: var(--text3);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin: 20px 0 10px;
+      padding-left: 10px;
+      border-left: 2px solid var(--border2);
+    }
+
+    /* ── Right properties panel ── */
+    .props-panel {
+      width: 260px;
+      height: calc(100vh - 36px);
+      background: var(--panel);
+      border-left: 1px solid var(--border);
+      position: fixed;
+      top: 36px;
+      right: 0;
+      overflow-y: auto;
+      z-index: 150;
+      transition: transform 0.25s ease, background 0.2s, border-color 0.2s;
+    }
+
+    .props-panel::-webkit-scrollbar {
+      width: 3px;
+    }
+
+    .props-panel::-webkit-scrollbar-thumb {
+      background: var(--border2);
+      border-radius: 2px;
+    }
+
+    #props-detail {
+      display: none;
+    }
+
+    .panel-back-btn {
+      background: none;
+      border: none;
+      color: var(--text3);
+      cursor: pointer;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      transition: color 0.15s;
+    }
+
+    .panel-back-btn:hover {
+      color: var(--accent);
+    }
+
+    .detail-company {
+      padding: 12px 14px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .detail-company-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .detail-role {
+      font-size: 11px;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .detail-period {
+      font-size: 10px;
+      color: var(--text3);
+    }
+
+    .detail-wins {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .detail-win-item {
+      font-size: 11px;
+      color: var(--text2);
+      line-height: 1.65;
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .detail-win-item::before {
+      content: '›';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    .detail-win-item strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .detail-badges {
+      padding: 10px 14px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .prop-row {
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .prop-key {
+      font-size: 9px;
+      color: var(--text3);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .prop-val {
+      font-size: 11px;
+      color: var(--text2);
+      line-height: 1.5;
+    }
+
+    .prop-val.hi {
+      color: var(--accent);
+    }
+
+    .prop-val.hw {
+      color: var(--hw);
+    }
+
+    .prop-val.sw {
+      color: var(--sw);
+    }
+
+    .prop-val.pub-c {
+      color: var(--pub);
+    }
+
+    .prop-val.warn {
+      color: var(--warn);
+    }
+
+    .prop-val a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .prop-val a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    /* ── Statusbar ── */
+    .statusbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 22px;
+      background: var(--status-bg);
+      border-top: 1px solid rgba(74, 158, 255, 0.12);
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      gap: 20px;
+      z-index: 200;
+    }
+
+    [data-theme="light"] .statusbar {
+      border-top-color: var(--border);
+    }
+
+    .status-item {
+      font-size: 9px;
+      color: var(--status-text);
+      letter-spacing: 0.08em;
+    }
+
+    .status-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--sw);
+      animation: pulse 2.5s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.3;
+      }
+    }
+
+    /* ── Backdrop ── */
+    .panel-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 140;
+    }
+
+    .panel-backdrop.visible {
+      display: block;
+    }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border2);
+      border-radius: 2px;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 1200px) {
+      .content {
+        margin-right: 0;
+      }
+
+      .props-panel {
+        transform: translateX(100%);
+        box-shadow: -4px 0 24px var(--shadow);
+      }
+
+      .props-panel.is-open {
+        transform: translateX(0);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .menu-item {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 18px 16px;
+      }
+
+      .hero-name {
+        font-size: 28px;
+      }
+
+      .hero-corner {
+        display: none;
+      }
+
+      .content {
+        padding: 14px;
+      }
+
+      .exp-header {
+        grid-template-columns: 1fr;
+      }
+
+      .exp-meta {
+        text-align: left;
+      }
+
+      .edu-entry {
+        grid-template-columns: 1fr;
+      }
+
+      .edu-badge {
+        text-align: left;
+      }
+
+      .proj-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .proj-card.featured {
+        grid-column: auto;
+      }
+
+      .honor-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .moonshot-body {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .statusbar {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="menubar">
+    <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle assembly tree">☰</button>
+    <div class="menu-logo">marioCAD</div>
+    <a href="#experience" class="menu-item active">Experience</a>
+    <a href="#projects" class="menu-item">Projects</a>
+    <a href="#moonshot" class="menu-item">Research</a>
+    <a href="#education" class="menu-item">Education</a>
+    <a href="#additional" class="menu-item">Additional</a>
+    <div class="menu-right">
+      <button class="theme-toggle-btn" id="theme-toggle">[ DISPLAY: LIGHT_MODE ]</button>
+    </div>
+  </nav>
+
+  <div class="panel-backdrop" id="backdrop"></div>
+
+  <div class="app">
+
+    <!-- ── Left Sidebar ── -->
+    <aside class="sidebar" id="sidebar">
+      <div class="panel-header">Assembly Tree</div>
+      <div class="tree-item" style="padding-left:12px">
+        <span class="tree-dot accent"></span> Mario Terceros Arce
+      </div>
+
+      <div class="panel-header" style="margin-top:2px">System_01 · Advanced Manufacturing</div>
+      <a href="#fluent" class="tree-item" onclick="closeSidebar()"><span class="tree-dot accent"></span> Fluent
+        Metal</a>
+
+      <div class="panel-header" style="margin-top:2px">System_02 · Geotechnical Infrastructure</div>
+      <a href="#uledger" class="tree-item" onclick="closeSidebar()"><span class="tree-dot sw"></span> ULedger
+        Infrastructure</a>
+      <a href="#ebp" class="tree-item" onclick="closeSidebar()"><span class="tree-dot hw"></span> EBP S.A. Tech
+        Scale</a>
+      <a href="#incotec" class="tree-item" onclick="closeSidebar()"><span class="tree-dot gray"></span> INCOTEC
+        Operations</a>
+
+      <div class="panel-header" style="margin-top:2px">System_03 · AI &amp; Autonomous Systems <span
+          class="panel-header-count" style="color:var(--sw)">● 5</span></div>
+      <a href="#projects" class="tree-item" onclick="closeSidebar()"><span class="tree-dot accent"></span>
+        core-holographic-inf</a>
+      <a href="#projects" class="tree-item" onclick="closeSidebar()"><span class="tree-dot accent"></span>
+        agentic-vlm-pipelines</a>
+      <a href="#projects" class="tree-item" onclick="closeSidebar()"><span class="tree-dot sw"></span> eye-mouse-hci</a>
+      <a href="#projects" class="tree-item" onclick="closeSidebar()"><span class="tree-dot sw"></span>
+        optical-bike-estimator</a>
+      <a href="#moonshot" class="tree-item" onclick="closeSidebar()"><span class="tree-dot accent"></span> Autonomous
+        Deep Foundations ↗</a>
+
+      <div class="panel-header" style="margin-top:2px">System_04 · Research &amp; Credentials <span
+          class="panel-header-count" style="color:var(--pub)">● 11</span></div>
+      <a href="#additional" class="tree-item" onclick="closeSidebar()"><span class="tree-dot pub"></span> Peer-Reviewed
+        Papers (11)</a>
+      <a href="#patent" class="tree-item" onclick="closeSidebar()"><span class="tree-dot warn"></span> Process
+        Patent</a>
+      <a href="#education" class="tree-item" onclick="closeSidebar()"><span class="tree-dot pub"></span> Institutional
+        Degrees</a>
+    </aside>
+
+    <!-- ── Main Viewport ── -->
+    <main class="viewport">
+      <div class="content">
+
+        <!-- ── Hero ── -->
+        <div class="hero">
+          <div class="hero-corner">
+            ASSEMBLY: MT-001<br>
+            REV: 5.0<br>
+            STATUS: ACTIVE
+          </div>
+          <div class="hero-tag">Engineer · Researcher · Builder</div>
+          <div class="hero-name">Mario Terceros</div>
+          <div class="hero-statement">
+            Geotechnical engineer turned product builder. I've spent the last decade developing and commercializing
+            industrial technologies for construction and manufacturing. Today I'm exploring how sensing, robotics,
+            and AI can transform heavy industries.
+          </div>
+          <div class="hero-contact">Boston, MA &nbsp;·&nbsp; mtercerosa[at]gmail.com</div>
+          <div class="hero-chips">
+            <span class="chip hw">Deep Foundations</span>
+            <span class="chip sw">Industrial Hardware</span>
+            <span class="chip">Manufacturing Patent</span>
+            <span class="chip">11 peer-reviewed Publications</span>
+            <span class="chip">NSF SBIR Awardee</span>
+            <span class="chip">Robotics &amp; Autonomy</span>
+          </div>
+        </div>
+
+        <!-- ── § 01 Experience ── -->
+        <section class="section" id="experience">
+          <div class="section-label"><span class="section-id">§ 01</span> Professional Experience</div>
+
+          <div class="exp-entry current" id="fluent">
+            <div class="exp-header">
+              <div>
+                <div class="exp-company">Fluent Metal</div>
+                <div class="exp-role">Founding Growth &amp; Product Manager</div>
+                <div class="exp-tagline">Metal additive manufacturing startup focused on thermal management solutions
+                  for AI and high-performance computing infrastructure.
+                </div>
+              </div>
+              <div class="exp-meta">
+                <div class="exp-date">Jan 2024 — Present</div>
+                <div class="exp-location">Cambridge, MA</div>
+              </div>
+            </div>
+            <div class="exp-body">
+              <div class="exp-footer">
+                <div class="exp-stats">
+                  <span class="stat-badge">NSF SBIR Award</span>
+                  <span class="stat-badge">First Revenue</span>
+                  <span class="stat-badge">LangChain · n8n · Claude</span>
+                </div>
+                <button class="view-config-btn" onclick="openDetail('fluent')">VIEW CONFIG DATA ›</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="exp-entry sw-entry" id="uledger">
+            <div class="exp-header">
+              <div>
+                <div class="exp-company">ULedger</div>
+                <div class="exp-role">Head of Product &amp; Growth </div>
+                <div class="exp-tagline">B2B SaaS and Web3 infrastructure for supply chain, real estate, and
+                  construction.</div>
+              </div>
+              <div class="exp-meta">
+                <div class="exp-date">Jun 2022 — Jan 2024</div>
+                <div class="exp-location">Seattle, WA</div>
+              </div>
+            </div>
+            <div class="exp-body">
+              <div class="exp-footer">
+                <div class="exp-stats">
+                  <span class="stat-badge">First product launch</span>
+                  <span class="stat-badge">First 3 Enterprise Customers</span>
+                  <span class="stat-badge">Founding PM → Head of Product</span>
+                </div>
+                <button class="view-config-btn" onclick="openDetail('uledger')">VIEW CONFIG DATA ›</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="exp-entry hw-entry" id="ebp">
+            <div class="exp-header">
+              <div>
+                <div class="exp-company">EBP S.A.</div>
+                <div class="exp-role">Co-Founder &amp; CTO</div>
+                <div class="exp-tagline">Commercialized deep foundation hardtech across 8 countries in North and South
+                  America</div>
+              </div>
+              <div class="exp-meta">
+                <div class="exp-date">Nov 2018 — Dec 2021</div>
+                <div class="exp-location">Santa Cruz, Bolivia</div>
+              </div>
+            </div>
+            <div class="exp-body">
+              <div class="exp-footer">
+                <div class="exp-stats">
+                  <span class="stat-badge">Manufacturing patent</span>
+                  <span class="stat-badge">8 international markets</span>
+                  <span class="stat-badge">94-day CCR reduction</span>
+                </div>
+                <button class="view-config-btn" onclick="openDetail('ebp')">VIEW CONFIG DATA ›</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="exp-entry gray-entry" id="incotec">
+            <div class="exp-header">
+              <div>
+                <div class="exp-company">INCOTEC S.A.</div>
+                <div class="exp-role">Engineering Department Manager → VP of Operations</div>
+                <div class="exp-tagline">Bolivia's leading infrastructure and geotechnical contractor — 115 projects
+                  across civil works, deep foundations, underpinning, and geotechnical investigation.</div>
+              </div>
+              <div class="exp-meta">
+                <div class="exp-date">Feb 2014 — Aug 2021</div>
+                <div class="exp-location">Santa Cruz, Bolivia</div>
+              </div>
+            </div>
+            <div class="exp-body">
+              <div class="exp-footer">
+                <div class="exp-stats">
+                  <span class="stat-badge w">$63M USD revenue</span>
+                  <span class="stat-badge s">Power BI · Azure · MS Teams</span>
+                  <span class="stat-badge a">115 projects · Led 20+ PMs</span>
+                </div>
+                <button class="view-config-btn" onclick="openDetail('incotec')">VIEW CONFIG DATA ›</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── § 02 Projects ── -->
+        <section class="section" id="projects">
+          <div class="section-label"><span class="section-id">§ 02</span> Personal Projects</div>
+          <div class="proj-grid">
+
+            <!-- Featured -->
+            <a href="https://github.com/bostonbyte/Holographic-Perturbation-Inference" target="_blank"
+              class="proj-card ai-proj featured">
+              <div class="proj-id">PROJ-001 · Experimental · LLM Inference</div>
+              <div class="proj-title">Holographic Perturbation Inference</div>
+              <div class="proj-desc">Experimental framework for distributing LLM inference across a network boundary.
+                Treats the KV-cache as a spectral signal and uses low-rank SVD approximations to compress and transfer
+                context state to a client-side WebGPU layer — a "Resonator" — which continues generation locally without
+                further server round-trips. Trades inference fidelity for latency reduction and compute distribution.
+              </div>
+              <div class="proj-tags">
+                <span class="proj-tag">Python</span>
+                <span class="proj-tag">WebGPU</span>
+                <span class="proj-tag">SVD / Low-rank approximation</span>
+                <span class="proj-tag">KV-cache offloading</span>
+                <span class="proj-tag">LLM inference</span>
+              </div>
+              <div class="proj-link">↗ github.com/bostonbyte</div>
+            </a>
+
+            <!-- Grouped CLI agents -->
+            <a href="https://github.com/bostonbyte" target="_blank" class="proj-card ai-proj">
+              <div class="proj-id">PROJ-002 · CLI Tools · Agentic Pipelines</div>
+              <div class="proj-title">Agentic CLI Tools — Research &amp; VC Fit</div>
+              <div class="proj-desc">Two parallelized CLI tools using local Ollama inference with Pydantic structured
+                outputs. <em>local-competitor-research-agent</em> crawls the web and produces structured competitive
+                landscape reports. <em>vc-classifier</em> crawls VC websites, extracts investment theses, and scores
+                startup-investor fit.</div>
+              <div class="proj-tags">
+                <span class="proj-tag">Python</span>
+                <span class="proj-tag">Ollama</span>
+                <span class="proj-tag">Pydantic</span>
+                <span class="proj-tag">Web crawling</span>
+                <span class="proj-tag">Parallel execution</span>
+              </div>
+              <div class="proj-link">↗ github.com/bostonbyte</div>
+            </a>
+
+            <!-- eye-mouse -->
+            <a href="https://github.com/bostonbyte/eye-mouse" target="_blank" class="proj-card sw-proj">
+              <div class="proj-id">PROJ-003 · Computer Vision · HCI</div>
+              <div class="proj-title">eye-mouse</div>
+              <div class="proj-desc">Eye-tracking mouse control built with OpenCV and MediaPipe Face Mesh. Tracks eye
+                position across frames and maps it to screen coordinates for cursor control. Blink detection triggers
+                click events. Explores hands-free HCI without external hardware.</div>
+              <div class="proj-tags">
+                <span class="proj-tag">Python</span>
+                <span class="proj-tag">OpenCV</span>
+                <span class="proj-tag">MediaPipe</span>
+                <span class="proj-tag">HCI</span>
+              </div>
+              <div class="proj-link">↗ github.com/bostonbyte</div>
+            </a>
+
+            <!-- bikeSpeedEstimator -->
+            <a href="https://github.com/bostonbyte/bikeSpeedEstimator" target="_blank" class="proj-card sw-proj">
+              <div class="proj-id">PROJ-004 · Computer Vision · Kinematics</div>
+              <div class="proj-title">bikeSpeedEstimator</div>
+              <div class="proj-desc">Estimates real-world vehicle velocity from video footage using dense optical flow
+                analysis across sequential frames. No GPS or sensor input required — velocity is derived entirely from
+                pixel motion.</div>
+              <div class="proj-tags">
+                <span class="proj-tag">Python</span>
+                <span class="proj-tag">Dense optical flow</span>
+                <span class="proj-tag">Computer vision</span>
+                <span class="proj-tag">Kinematic estimation</span>
+              </div>
+              <div class="proj-link">↗ github.com/bostonbyte</div>
+            </a>
+
+            <!-- Escape card -->
+            <a href="https://github.com/bostonbyte" target="_blank" class="proj-card escape-card">
+              <div class="escape-label">PROJ-000 // SYSTEM_SANDBOX</div>
+              <div class="escape-title">[ VIEW ALL ACTIVE REPOSITORIES ]</div>
+              <div class="escape-link">↗ github.com/bostonbyte</div>
+            </a>
+
+          </div>
+        </section>
+
+        <!-- ── § 03 Long-term Bet ── -->
+        <section class="section" id="moonshot">
+          <div class="section-label"><span class="section-id">§ 03</span> Long-term bet</div>
+          <div class="moonshot-panel">
+            <div class="moonshot-header">
+              <div class="moonshot-status-badge">ACTIVE · ONGOING</div>
+              <div class="moonshot-title">Autonomous Construction</div>
+              <div class="moonshot-subtitle">Exploring how sensing, robotics, and AI can transform subsurface
+                construction.</div>
+            </div>
+            <div class="moonshot-body">
+              <div class="moonshot-block">
+                <div class="moonshot-block-label">The Problem</div>
+                <p>Construction is one of the least digitized industries on earth. A drilling rig today generates no
+                  structured data and runs nearly identically to one from 1970.</p>
+              </div>
+              <div class="moonshot-block">
+                <div class="moonshot-block-label">The Hypothesis</div>
+                <p>Real-time subsurface monitoring and LLM-assisted report parsing can replace the manual feedback loop
+                  in deep foundation construction.</p>
+              </div>
+              <div class="moonshot-block">
+                <div class="moonshot-block-label">Why Now</div>
+                <p>Sensor costs have dropped an order of magnitude in a decade. Outdoor robotics and foundation-relevant
+                  ML are both past the feasibility threshold.</p>
+              </div>
+            </div>
+            <div class="moonshot-footer">
+              <span class="stat-badge a">Exploring partnerships with roboticists</span>
+              <span class="stat-badge h">Geotechnical domain expertise</span>
+              <span class="stat-badge s">AI/ML integration research</span>
+              <span class="stat-badge p">11 peer-reviewed publications in deep foundations</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── § 04 Education ── -->
+        <section class="section" id="education">
+          <div class="section-label"><span class="section-id">§ 04</span> Education</div>
+
+          <div class="edu-entry">
+            <div>
+              <div class="edu-degree">MBA — Business Analytics &amp; Machine Learning</div>
+              <div class="edu-school">Babson College, F.W. Olin Graduate School of Business · Wellesley, MA</div>
+              <div class="edu-detail">STEM concentration in Data Analytics and Machine Learning</div>
+              <div class="edu-honor">Summa Cum Laude</div>
+            </div>
+            <div class="edu-badge">Aug 2021 — May 2023</div>
+          </div>
+
+          <div class="edu-entry">
+            <div>
+              <div class="edu-degree">M.S. — Geotechnical Engineering</div>
+              <div class="edu-school">Universidad San Francisco Xavier de Chuquisaca · Bolivia</div>
+              <div class="edu-detail">Thesis: "Effects on the use of the Expander Body in the rigidity of different deep
+                foundation technologies" </div>
+              <div class="edu-honor">Summa Cum Laude</div>
+            </div>
+            <div class="edu-badge">Oct 2014 — Jul 2020</div>
+          </div>
+
+          <div class="edu-entry">
+            <div>
+              <div class="edu-degree">B.S. — Civil Engineering</div>
+              <div class="edu-school">Tecnológico de Monterrey (ITESM) · Monterrey, Mexico</div>
+              <div class="edu-detail">Valedictorian</div>
+              <div class="edu-honor">Summa Cum Laude</div>
+            </div>
+            <div class="edu-badge">Jan 2009 — Dec 2013</div>
+          </div>
+        </section>
+
+        <!-- ── § 05 Additional ── -->
+        <section class="section" id="additional">
+          <div class="section-label"><span class="section-id">§ 05</span> Additional</div>
+
+          <!-- Publications -->
+          <div id="publications">
+            <div class="sub-section-label">Research &amp; Publications</div>
+            <div class="pub-summary-card">
+              <div class="pub-summary-top">
+                <div>
+                  <div class="pub-summary-count">11 peer-reviewed publications</div>
+                  <div class="pub-summary-venues">ICSMGE · Springer · IOS Press · DFI-EFFC · IFCEE · Geo-China</div>
+                  <div class="pub-summary-topics">Deep foundations · Expander Body · Load capacity · Smart cells · Pile
+                    stiffness</div>
+                </div>
+                <button class="view-config-btn" onclick="openPublications()" style="margin-top:2px">VIEW FULL LIST
+                  ›</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Patent -->
+          <div id="patent" style="margin-top:24px">
+            <div class="sub-section-label">Patent</div>
+            <div class="patent-entry">
+              <div class="patent-title">Background Injection Process for the Expander Body</div>
+              <div class="patent-detail">Brazil Patent No. BR 202019025763U2 &nbsp;·&nbsp; Worldwide application
+                &nbsp;·&nbsp; Inventor: Mario Terceros Arce<br>Manufacturing process patent enabling scalable production
+                of the Expander Body device, originally conceptualized in Sweden in the 1970s.</div>
+            </div>
+          </div>
+
+          <!-- Ecosystem Leadership -->
+          <div id="service" style="margin-top:24px; margin-bottom:48px">
+            <div class="sub-section-label">Ecosystem Leadership</div>
+            <div class="honor-grid">
+              <div class="honor-card">
+                <div class="honor-title">Co-Lead — Coalition on Campus</div>
+                <div class="honor-body">Massachusetts AI Coalition · Designing pipeline frameworks to retain machine
+                  learning and startup engineering talent in the Massachusetts ecosystem.</div>
+                <div class="honor-date">Present</div>
+              </div>
+              <div class="honor-card">
+                <div class="honor-title">Board Member — SparkShare</div>
+                <div class="honor-body">Boston-based non-profit. Building fundraising strategy and corporate alliance
+                  models.</div>
+                <div class="honor-date">Sep 2023 — Present</div>
+              </div>
+              <div class="honor-card">
+                <div class="honor-title">Young Member Presidential Group — ISSMGE</div>
+                <div class="honor-body">Appointed to 4th consecutive term on the international governing board for
+                  global geotechnical engineering.</div>
+                <div class="honor-date">2016 — Present</div>
+              </div>
+            </div>
+          </div>
+
+        </section>
+      </div>
+    </main>
+
+    <!-- ── Right Properties Panel ── -->
+    <aside class="props-panel" id="props-panel">
+
+      <div id="props-default">
+        <div class="panel-header">Properties</div>
+        <div class="prop-row">
+          <div class="prop-key">Name</div>
+          <div class="prop-val hi">Mario Terceros Arce</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-key">Location</div>
+          <div class="prop-val">Boston, MA</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-key">Email</div>
+          <div class="prop-val hi">mtercerosa[at]gmail.com</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-key">LinkedIn</div>
+          <div class="prop-val hi"><a href="https://linkedin.com/in/marioterceros"
+              target="_blank">linkedin.com/in/marioterceros</a></div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-key">GitHub</div>
+          <div class="prop-val hi"><a href="https://github.com/bostonbyte" target="_blank">github.com/bostonbyte</a>
+          </div>
+        </div>
+
+        <div class="panel-header" style="margin-top:2px">Key Numbers</div>
+        <div class="prop-row">
+          <div class="prop-key">NSF grant</div>
+          <div class="prop-val warn">$305K Phase I SBIR</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-key">Revenue managed</div>
+          <div class="prop-val warn">$63M USD</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-key">Patent</div>
+          <div class="prop-val warn">BR 202019025763U2</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-key">Academic honors</div>
+          <div class="prop-val warn">3× Summa Cum Laude</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-key">MTB State Champion</div>
+          <div class="prop-val">2010 · Nuevo León, MX</div>
+        </div>
+
+        <div class="panel-header" style="margin-top:2px">Skills</div>
+        <div class="prop-row">
+          <div class="prop-key">AI / Code</div>
+          <div class="prop-val">Python · R · SQL<br>LangChain · n8n · Ollama</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-key">Data</div>
+          <div class="prop-val">Power BI · Azure</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-key">Hardware / Civil</div>
+          <div class="prop-val">Civil 3D · Revit · BIM L3</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-key">PM</div>
+          <div class="prop-val">Agile · OKRs · Salesforce</div>
+        </div>
+
+        <div class="prop-row">
+          <div class="prop-key">Languages</div>
+          <div class="prop-val">Spanish · English · German · Portuguese</div>
+        </div>
+        <div style="height:24px"></div>
+      </div>
+
+      <div id="props-publications" style="display:none">
+        <div class="panel-header" style="justify-content:space-between">
+          <span>Publications</span>
+          <button class="panel-back-btn" onclick="closePublications()">✕ CLOSE</button>
+        </div>
+        <div style="padding:10px 14px 4px">
+          <div style="font-size:9px;color:var(--text3);letter-spacing:0.14em;margin-bottom:8px">PEER-REVIEWED · 8 PAPERS
+          </div>
+          <div class="pub-entry"><span class="pub-badge">ICSMGE 2022</span><br><strong>Terceros, M., Medeiros,
+              C.</strong> Effect of the Expander Body on the stiffness response of piles constructed by different
+            drilling technologies. pp. 3499–3503.</div>
+          <div class="pub-entry"><span class="pub-badge">ICSMGE 2022</span><br>Marinucci, A., <strong>Terceros,
+              M.</strong>, Terceros H., M.A. Optimizing design of bored piles via tip post-grouting using Smart Cells.
+            pp. 3393–3398.</div>
+          <div class="pub-entry"><span class="pub-badge">ICSMGE 2022</span><br>Marinucci, A., <strong>Terceros,
+              M.</strong>, Terceros H., M.A. Foundation support and underpinning of an existing hotel with expander
+            bodies. pp. 3387–3392.</div>
+          <div class="pub-entry"><span class="pub-badge">ICSMGE 2022</span><br>Terceros, D., Sfriso, A.,
+            <strong>Terceros, M.</strong>, et al. A model to increase competitiveness in the geotechnical construction
+            industry. pp. 5193–5197.
+          </div>
+          <div class="pub-entry"><span class="pub-badge">Springer 2021</span><br>Marinucci, A., <strong>Terceros,
+              M.</strong>, Terceros H., M.A. Tip Post-grouting Using Smart Cells at Urubó Bridge. pp. 62–74.</div>
+          <div class="pub-entry"><span class="pub-badge">Springer 2021</span><br>Marinucci, A., <strong>Terceros,
+              M.</strong>, Terceros H., M.A. Expander Bodies — Increased Axial Resistance for World Trade Center Towers,
+            Bolivia. pp. 94–109.</div>
+          <div class="pub-entry"><span class="pub-badge">IOS Press 2019</span><br>Fellenius, B.H., Terceros H., M.,
+            <strong>Terceros A., M.</strong>, Massarsch, K.R., Mandolini, A. Static response of a group of 13 piles
+            tested simultaneously. pp. 1214–1221.
+          </div>
+          <div class="pub-entry"><span class="pub-badge">DFI-EFFC 2018</span><br>Fellenius, B.H., Massarsch, K.R.,
+            <strong>Terceros, M.H.</strong>, et al. Augmenting effect of equipping piles with an Expander Body. Rome.
+          </div>
+          <div style="font-size:9px;color:var(--text3);letter-spacing:0.14em;margin:12px 0 8px">ABSTRACT-REVIEWED · 3
+            PAPERS</div>
+          <div class="pub-entry"><span class="pub-badge">IFCEE 2021</span><br>Marinucci, A., <strong>Terceros Arce,
+              M.</strong>, Terceros Herrera, M.A. Tip Post-Grouting Using Smart Cells of 126 Drilled Shafts at Two
+            Bridges in Bolivia. pp. 12–26.</div>
+          <div class="pub-entry"><span class="pub-badge">IFCEE 2021</span><br>Marinucci, A., <strong>Terceros Arce,
+              M.</strong>, Terceros Herrera, M.A. Increased Axial Resistance of Small-Diameter Piles and Ground Anchors
+            by Using Expander Bodies. pp. 196–206.</div>
+          <div class="pub-entry"><span class="pub-badge">Geo-China 2016</span><br><strong>Terceros Arce, M.</strong>,
+            Terceros Herrera, M.A. The Use of an Expander Body with Full Displacement Piles in Medium-Dense Sandy Soils.
+            pp. 142–151.</div>
+        </div>
+        <div style="height:24px"></div>
+      </div>
+
+      <div id="props-detail">
+        <div class="panel-header" style="justify-content:space-between">
+          <span>Selected Entry</span>
+          <button class="panel-back-btn" onclick="closeDetail()">✕ CLOSE</button>
+        </div>
+        <div class="detail-company">
+          <div class="detail-company-name" id="detail-name"></div>
+          <div class="detail-role" id="detail-role"></div>
+          <div class="detail-period" id="detail-period"></div>
+        </div>
+        <div class="panel-header">Key Wins</div>
+        <div class="detail-wins" id="detail-wins"></div>
+        <div class="panel-header">Stack / Context</div>
+        <div class="detail-badges" id="detail-badges"></div>
+        <div style="height:24px"></div>
+      </div>
+
+    </aside>
+  </div>
+
+  <!-- ── Statusbar ── -->
+  <div class="statusbar">
+    <div class="status-dot"></div>
+    <div class="status-item">READY</div>
+    <div class="status-item">Rev 5.0</div>
+    <div class="status-item" id="status-mode">DISPLAY::DARK_MODE</div>
+    <div class="status-item">bostonbyte.github.io</div>
+  </div>
+
+  <script>
+    /* ── Entry data ── */
+    const entries = {
+      fluent: {
+        name: 'Fluent Metal',
+        role: 'Founding Growth & Product Manager',
+        period: 'Jan 2024 — Present · Cambridge, MA',
+        accent: 'a',
+        wins: [
+          'Managed full product lifecycle — customer discovery, PRDs, and engineering delivery across a cross-functional team.',
+          '<strong>Won $305K NSF SBIR Phase I</strong> — wrote the proposal and coordinated execution with a team of three engineers.',
+          'Built agentic internal tools via LangChain, n8n, and Gemini API to automate operational workflows.',
+          'Built pitch materials and data room; contributed to <strong>$XM raised</strong>.',
+        ],
+        badges: ['LangChain', 'n8n', 'Gemini API', 'Python', 'Ollama', '$305K NSF SBIR', 'PRD writing'],
+      },
+      uledger: {
+        name: 'ULedger',
+        role: 'Head of Product & Business Development',
+        period: 'Jun 2022 — Jan 2024 · Washington, DC',
+        accent: 's',
+        wins: [
+          'Owned product strategy, roadmap, and delivery for B2B SaaS and Web3 infrastructure.',
+          'Built the first revenue org; helped <strong>close $XM from family offices</strong>.',
+          'Negotiated first 3 strategic partnerships — pricing, packaging, and channel.',
+          'Led technical discovery and enterprise integration across supply chain, real estate, and construction.',
+        ],
+        badges: ['B2B SaaS', 'Blockchain / Web3', 'Enterprise sales', '$XM closed', '3 partnerships'],
+      },
+      ebp: {
+        name: 'EBP S.A.',
+        role: 'Co-Founder & CTO',
+        period: 'Nov 2018 — Dec 2021 · Santa Cruz, Bolivia',
+        accent: 'h',
+        wins: [
+          'Commercialized the Expander Body technology across 8 countries in North and South America.',
+          'Validated via full-scale field testing — <strong>50–400% increase in load capacity</strong> across soil types.',
+          'Reduced cash conversion cycle by <strong>94 days</strong> through supplier negotiations.',
+        ],
+        badges: ['Manufacturing patent', 'Geotechnical Eng.', 'Field testing', 'International markets', '94-day CCR reduction'],
+      },
+      incotec: {
+        name: 'INCOTEC S.A.',
+        role: 'Engineering Department Manager → VP of Operations',
+        period: 'Feb 2014 — Aug 2021 · Santa Cruz, Bolivia',
+        accent: 'a',
+        wins: [
+          'Managed 20+ PMs across 115 projects; delivered <strong>$63M USD</strong>.',
+          'Digital transformation: Power BI on Azure, BIM Level 3 — ~30% efficiency gain, +5pt net margin.',
+          'Engineered a new underpinning methodology — 40% reduction in time and capital.',
+          'Deployed geotechnical investigation technologies reaching ~60% local market share.',
+        ],
+        badges: ['Power BI', 'Azure', 'BIM Level 3', '$63M revenue', '115 projects', '20+ PMs', 'Digital transformation'],
+      },
+    };
+
+    /* ── Panel interaction ── */
+    const propsPanel = document.getElementById('props-panel');
+    const propsDefault = document.getElementById('props-default');
+    const propsDetail = document.getElementById('props-detail');
+    const propsPublications = document.getElementById('props-publications');
+    const backdrop = document.getElementById('backdrop');
+
+    function openPublications() {
+      propsDefault.style.display = 'none';
+      propsDetail.style.display = 'none';
+      propsPublications.style.display = 'block';
+      propsPanel.classList.add('is-open');
+      if (window.innerWidth <= 1200) { backdrop.classList.add('visible'); backdrop.onclick = closePublications; }
+    }
+
+    function closePublications() {
+      propsDefault.style.display = 'block';
+      propsPublications.style.display = 'none';
+      backdrop.classList.remove('visible');
+      backdrop.onclick = null;
+      if (window.innerWidth > 1200) propsPanel.classList.add('is-open');
+      else propsPanel.classList.remove('is-open');
+    }
+
+    function openDetail(id) {
+      const d = entries[id];
+      if (!d) return;
+      document.getElementById('detail-name').textContent = d.name;
+      document.getElementById('detail-role').textContent = d.role;
+      document.getElementById('detail-period').textContent = d.period;
+      document.getElementById('detail-wins').innerHTML = d.wins.map(w => `<div class="detail-win-item">${w}</div>`).join('');
+      document.getElementById('detail-badges').innerHTML = d.badges.map(b => `<span class="stat-badge ${d.accent}">${b}</span>`).join('');
+      propsDefault.style.display = 'none';
+      propsDetail.style.display = 'block';
+      document.querySelectorAll('.exp-entry').forEach(el => el.classList.remove('is-selected'));
+      const target = document.getElementById(id);
+      if (target) target.classList.add('is-selected');
+      propsPanel.classList.add('is-open');
+      if (window.innerWidth <= 1200) { backdrop.classList.add('visible'); backdrop.onclick = closeDetail; }
+    }
+
+    function closeDetail() {
+      propsDefault.style.display = 'block';
+      propsDetail.style.display = 'none';
+      document.querySelectorAll('.exp-entry').forEach(el => el.classList.remove('is-selected'));
+      backdrop.classList.remove('visible');
+      backdrop.onclick = null;
+      if (window.innerWidth > 1200) propsPanel.classList.add('is-open');
+      else propsPanel.classList.remove('is-open');
+    }
+
+    /* ── Props panel visibility ── */
+    function syncPropsPanel() {
+      if (window.innerWidth > 1200) propsPanel.classList.add('is-open');
+    }
+    syncPropsPanel();
+    window.addEventListener('resize', syncPropsPanel);
+
+    /* ── Sidebar toggle ── */
+    const sidebar = document.getElementById('sidebar');
+    const sidebarToggle = document.getElementById('sidebar-toggle');
+    sidebarToggle.addEventListener('click', e => { e.stopPropagation(); sidebar.classList.toggle('is-open'); });
+    function closeSidebar() { sidebar.classList.remove('is-open'); }
+    document.addEventListener('click', e => {
+      if (sidebar.classList.contains('is-open') && !sidebar.contains(e.target) && e.target !== sidebarToggle)
+        closeSidebar();
+    });
+
+    /* ── Theme toggle ── */
+    const themeToggle = document.getElementById('theme-toggle');
+    const statusMode = document.getElementById('status-mode');
+    const html = document.documentElement;
+    themeToggle.addEventListener('click', () => {
+      const goLight = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', goLight ? 'light' : 'dark');
+      themeToggle.textContent = goLight ? '[ DISPLAY: DARK_MODE ]' : '[ DISPLAY: LIGHT_MODE ]';
+      statusMode.textContent = goLight ? 'DISPLAY::LIGHT_MODE' : 'DISPLAY::DARK_MODE';
+    });
+
+    /* ── Active nav ── */
+    const sections = document.querySelectorAll('section[id]');
+    const menuItems = document.querySelectorAll('.menu-item[href^="#"]');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const hash = '#' + e.target.id;
+          menuItems.forEach(el => el.classList.toggle('active', el.getAttribute('href') === hash));
+        }
+      });
+    }, { rootMargin: '-36px 0px -55% 0px', threshold: 0 });
+    sections.forEach(s => observer.observe(s));
+  </script>
+</body>
+
+</html>
